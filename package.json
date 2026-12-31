@@ -1,0 +1,12 @@
+{
+  "name": "keelweave",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Small tools that tell you how hard a change would be to put right, before you ship it.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "bin": { "keelweave": "cli.mjs" },
+  "files": ["cli.mjs", "catalog.json", "shared", "tools", "harness"],
+  "scripts": { "build": "node build.mjs", "check": "node build.mjs --check" }
+}

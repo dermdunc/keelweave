@@ -1,0 +1,5 @@
+[
+  { "name": "check", "asks": "Did the author of this change also change the test that judges it?" },
+  { "name": "panel", "asks": "What would readers who don't share my blind spots say?" },
+  { "name": "rig", "asks": "Does the whole thing still work when a library underneath it moves?" }
+]

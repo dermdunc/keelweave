@@ -1,0 +1,8 @@
+{
+  "name": "keelweave-undo",
+  "version": "0.1.0-alpha.1",
+  "description": "Can this change be taken out again? Takes the commit out of your newest version, in a throwaway copy, and runs your tests without it.",
+  "author": {
+    "name": "The Agentic Tekton"
+  }
+}

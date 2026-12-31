@@ -1,0 +1,8 @@
+{
+  "name": "keelweave-twice",
+  "version": "0.1.0-alpha.1",
+  "description": "If this runs twice, or stops halfway, is anything wrong? Runs a command of yours in a throwaway copy, then runs it again, and looks at what changed. Then stops it partway, runs it again, and compares that with a clean run. It also tries to stop it while a file is open and not yet filled.",
+  "author": {
+    "name": "The Agentic Tekton"
+  }
+}

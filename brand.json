@@ -1,0 +1,9 @@
+{
+  "id": "keelweave",
+  "command": "keelweave",
+  "name": "Keelweave",
+  "line": "Would you notice? Could you undo it?",
+  "says": "Small tools that tell you how hard a change would be to put right, before you ship it.",
+  "version": "0.1.0-alpha.1",
+  "owner": "The Agentic Tekton"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "prove",
+  "asks": "If this change were wrong, would a test say so?",
+  "how": "Plants small faults in the lines you added, one at a time, in a throwaway copy, and watches whether your tests notice. Uses Stryker to plant them if your project has it. If the commit upgrades a library, it also takes that library away, to see if any test depends on it.",
+  "when": "a commit adds or changes logic or upgrades a library, somebody asks whether the tests are any good, or tests pass and nobody knows if they would have failed",
+  "notFor": "measuring a whole project's tests, or languages other than JavaScript and TypeScript",
+  "cannot": ["Tell you an upgrade is safe. It finds upgraded libraries that no test depends on, and never says a library passed.", "Tell you a test would catch a library giving a wrong answer. If the tests need the library, it says it can't tell.", "Find as much without Stryker. Its own faults are few and simple, and it says how many places it left.", "Tell code from words. It can plant a fault in a message, and that one never matters.", "Tell you a fault matters. Some change nothing anybody could see.", "Stop a program that your tests cut loose on purpose. One can be left running for each fault tried."],
+  "run": "keelweave prove HEAD --test \"npm test\"",
+  "demo": { "commit": "unseen", "says": "The tests passed before. They pass with this broken too." },
+  "reading": "Read `planted`, even on a pass. If you can see a mistake it did not try, say so. If `by` names Stryker, it tried many kinds. If not, it is a small sample. An entry with a `library` means that library was taken away. If that was noticed, the tests need it, and may still miss a wrong answer from it.",
+  "status": "alpha",
+  "statusNote": "So far it has only been tried on projects by one author. Without Stryker, its faults are few and simple."
+}

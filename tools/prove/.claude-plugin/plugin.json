@@ -1,0 +1,8 @@
+{
+  "name": "keelweave-prove",
+  "version": "0.1.0-alpha.1",
+  "description": "If this change were wrong, would a test say so? Plants small faults in the lines you added, one at a time, in a throwaway copy, and watches whether your tests notice. Uses Stryker to plant them if your project has it. If the commit upgrades a library, it also takes that library away, to see if any test depends on it.",
+  "author": {
+    "name": "The Agentic Tekton"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "undo",
+  "asks": "Can this change be taken out again?",
+  "how": "Takes the commit out of your newest version, in a throwaway copy, and runs your tests without it.",
+  "when": "a commit is about to merge or ship, somebody asks whether a change can be reverted or rolled back, or a bad change needs to come out",
+  "notFor": "undoing anything in the real project (it only tries, in a copy), or data that has already been changed",
+  "cannot": ["Bring back data. A migration or a sent message doesn't come out with the code.", "See anything your tests don't cover."],
+  "run": "keelweave undo HEAD --test \"npm test\"",
+  "demo": { "commit": "helper", "says": "Git sees no clash here. The tests do." },
+  "status": "alpha",
+  "statusNote": "So far it has only been tried on projects by one author."
+}

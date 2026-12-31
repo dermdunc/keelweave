@@ -1,0 +1,24 @@
+{
+  "name": "keelweave",
+  "owner": {
+    "name": "The Agentic Tekton"
+  },
+  "description": "Small tools that tell you how hard a change would be to put right, before you ship it.",
+  "plugins": [
+    {
+      "name": "keelweave-undo",
+      "source": "./tools/undo",
+      "description": "Can this change be taken out again?"
+    },
+    {
+      "name": "keelweave-prove",
+      "source": "./tools/prove",
+      "description": "If this change were wrong, would a test say so?"
+    },
+    {
+      "name": "keelweave-twice",
+      "source": "./tools/twice",
+      "description": "If this runs twice, or stops halfway, is anything wrong?"
+    }
+  ]
+}

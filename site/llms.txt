@@ -1,0 +1,19 @@
+# Keelweave, by The Agentic Tekton
+
+> Would you notice? Could you undo it? Small tools that tell you how hard a change would be to put right, before you ship it.
+
+Every tool takes the same flags, gives the same exits and answers with the same JSON. Exits: 0 passed, 1 found something, 2 asked wrongly, 3 unsure (not a pass). Every answer has `notChecked`: pass it on.
+
+Not on npm. From a copy of the repository: `node cli.mjs list --json`.
+
+## Tools
+
+- [keelweave undo](tools/undo.md) (alpha): Can this change be taken out again? Takes the commit out of your newest version, in a throwaway copy, and runs your tests without it.
+- [keelweave prove](tools/prove.md) (alpha): If this change were wrong, would a test say so? Plants small faults in the lines you added, one at a time, in a throwaway copy, and watches whether your tests notice. Uses Stryker to plant them if your project has it. If the commit upgrades a library, it also takes that library away, to see if any test depends on it.
+- [keelweave twice](tools/twice.md) (experimental): If this runs twice, or stops halfway, is anything wrong? Runs a command of yours in a throwaway copy, then runs it again, and looks at what changed. Then stops it partway, runs it again, and compares that with a clean run. It also tries to stop it while a file is open and not yet filled.
+
+## Not released yet
+
+- check: Did the author of this change also change the test that judges it?
+- panel: What would readers who don't share my blind spots say?
+- rig: Does the whole thing still work when a library underneath it moves?

@@ -1,0 +1,72 @@
+{
+  "contract": 1,
+  "id": "keelweave",
+  "command": "keelweave",
+  "name": "Keelweave",
+  "by": "The Agentic Tekton",
+  "line": "Would you notice? Could you undo it?",
+  "says": "Small tools that tell you how hard a change would be to put right, before you ship it.",
+  "version": "0.1.0-alpha.1",
+  "exits": "0 passed, 1 found something, 2 asked wrongly, 3 unsure (not a pass)",
+  "tools": [
+    {
+      "name": "undo",
+      "version": "0.1.0-alpha.1",
+      "asks": "Can this change be taken out again?",
+      "how": "Takes the commit out of your newest version, in a throwaway copy, and runs your tests without it.",
+      "when": "a commit is about to merge or ship, somebody asks whether a change can be reverted or rolled back, or a bad change needs to come out",
+      "notFor": "undoing anything in the real project (it only tries, in a copy), or data that has already been changed",
+      "cannot": [
+        "Bring back data. A migration or a sent message doesn't come out with the code.",
+        "See anything your tests don't cover."
+      ],
+      "run": "keelweave undo HEAD --test \"npm test\"",
+      "status": "alpha",
+      "statusNote": "So far it has only been tried on projects by one author.",
+      "program": "tools/undo/skills/keelweave-undo/scripts/undo.mjs",
+      "skill": "tools/undo/skills/keelweave-undo"
+    },
+    {
+      "name": "prove",
+      "version": "0.1.0-alpha.1",
+      "asks": "If this change were wrong, would a test say so?",
+      "how": "Plants small faults in the lines you added, one at a time, in a throwaway copy, and watches whether your tests notice. Uses Stryker to plant them if your project has it. If the commit upgrades a library, it also takes that library away, to see if any test depends on it.",
+      "when": "a commit adds or changes logic or upgrades a library, somebody asks whether the tests are any good, or tests pass and nobody knows if they would have failed",
+      "notFor": "measuring a whole project's tests, or languages other than JavaScript and TypeScript",
+      "cannot": [
+        "Tell you an upgrade is safe. It finds upgraded libraries that no test depends on, and never says a library passed.",
+        "Tell you a test would catch a library giving a wrong answer. If the tests need the library, it says it can't tell.",
+        "Find as much without Stryker. Its own faults are few and simple, and it says how many places it left.",
+        "Tell code from words. It can plant a fault in a message, and that one never matters.",
+        "Tell you a fault matters. Some change nothing anybody could see.",
+        "Stop a program that your tests cut loose on purpose. One can be left running for each fault tried."
+      ],
+      "run": "keelweave prove HEAD --test \"npm test\"",
+      "status": "alpha",
+      "statusNote": "So far it has only been tried on projects by one author. Without Stryker, its faults are few and simple.",
+      "program": "tools/prove/skills/keelweave-prove/scripts/prove.mjs",
+      "skill": "tools/prove/skills/keelweave-prove"
+    },
+    {
+      "name": "twice",
+      "version": "0.1.0-alpha.1",
+      "asks": "If this runs twice, or stops halfway, is anything wrong?",
+      "how": "Runs a command of yours in a throwaway copy, then runs it again, and looks at what changed. Then stops it partway, runs it again, and compares that with a clean run. It also tries to stop it while a file is open and not yet filled.",
+      "when": "a command writes files, sends, charges, imports, builds or migrates, somebody asks whether it is safe to retry, or an agent is about to run something it may have to run again",
+      "notFor": "commands that touch real services, real databases or anything outside the project's own folder",
+      "cannot": [
+        "See what happens outside the copy, unless --look prints it. A sent email looks like nothing at all.",
+        "Stop at every point. It stops at a few, and says whether it caught the work half done.",
+        "Compare what is different every time, such as a date or a random id. Then it says it can't tell, unless something else is wrong.",
+        "Tell you the first run was right. It only compares one run with another.",
+        "Try two at the same time."
+      ],
+      "needs": "do",
+      "run": "keelweave twice HEAD --do \"node import.mjs\"",
+      "status": "experimental",
+      "statusNote": "Its core was rewritten on 2026-12-31, and it has only been tried on a few small SQLite jobs.",
+      "program": "tools/twice/skills/keelweave-twice/scripts/twice.mjs",
+      "skill": "tools/twice/skills/keelweave-twice"
+    }
+  ]
+}
